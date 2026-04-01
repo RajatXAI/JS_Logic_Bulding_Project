@@ -1,0 +1,258 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+html,
+body {
+    height: 100%;
+    width: 100%;
+}
+
+/* ✅ VARIABLES SAME */
+:root{
+
+    /* Background Colors */
+    --bg-primary-color: #222;
+    --bg-fill-color: #0f0;
+    --bg--food-color: #f00;
+
+    /* Text Colors */
+    --text-primary-color: #fff;
+    --text-secondary-color: #343333;
+
+    /* Spacing Variables */
+    --space-xs: 4px;
+    --space-sm: 8px;
+    --space-md: 16px;
+    --space-lg: 24px;
+    --space-xl: 32px;
+    --space-2xl: 40px;
+    --space-3xl: 48px;
+
+    /* Border Colors */
+    --border-primary-color: #444;
+
+    /* Border Radius */
+    --border-radius-xs: 4px;    
+    --border-radius-sm: 8px;
+    --border-radius-md: 16px;
+    --border-radius-lg: 24px;
+    --border-radius-xl: 32px;           
+}
+
+/* 🔥 MODERN BACKGROUND */
+body{
+    background: linear-gradient(135deg, #0f172a, #020617);
+    color: var(--text-primary-color);
+}
+
+/* 🔥 BUTTONS */
+.btn{
+    padding: var(--space-sm) var(--space-md);
+    border: none;
+    border-radius: var(--border-radius-sm);
+    background: linear-gradient(135deg, #22c55e, #4ade80);
+    color: #022c22;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn:hover{
+    transform: scale(1.1);
+    box-shadow: 0 0 15px #22c55e;
+}
+
+.btn:active{
+    transform: scale(0.95);
+}
+
+/* LAYOUT */
+main, section{
+    width: 100%;
+    height: 100%;
+}
+
+section{
+    padding: var(--space-2xl);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+}
+
+/* 🔥 INFO CARDS */
+section .infos{
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    text-align: center;
+    gap: var(--space-md);
+}
+
+.info{
+    padding: var(--space-sm) var(--space-md);
+    border-radius: var(--border-radius-sm);
+
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(10px);
+
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+/* 🔥 GAME BOARD */
+.board{
+    border-radius: var(--border-radius-md);
+    overflow: hidden;
+
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.1);
+
+    flex-grow: 1;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(50px, 1fr));
+    grid-template-rows: repeat(auto-fill, minmax(50px, 1fr));
+}
+
+/* 🔥 BLOCK */
+.block{
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 50%;
+    transition: 0.2s;
+}
+
+/* 🔥 SNAKE */
+.fill{
+    background: linear-gradient(135deg, #22c55e, #4ade80);
+    box-shadow: 0 0 10px #22c55e;
+}
+
+/* 🔥 FOOD */
+.food{
+    background: linear-gradient(135deg, #ef4444, #f87171);
+    box-shadow: 0 0 12px #ef4444;
+}
+
+/* 🔥 MODAL */
+.modal{
+    height: 100vh;
+    width: 100vw;
+    position: fixed;
+    top: 0;
+
+    background-color: rgba(0,0,0,0.6);
+    backdrop-filter: blur(6px);
+
+    display: flex;
+    justify-content: center;    
+    align-items: center;
+}
+
+.modal .start-game, 
+.modal .game-over{
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);   
+    align-items: center;
+
+    background: rgba(255,255,255,0.05);
+    padding: var(--space-xl);
+    border-radius: var(--border-radius-md);
+
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.1);
+
+    animation: pop 0.3s ease;
+}
+
+.modal .game-over{
+    display: none;
+}
+
+/* 🔥 ANIMATION */
+@keyframes pop {
+    from {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* 🔥 RESPONSIVE DESIGN */
+
+/* Tablets */
+@media (max-width: 1024px){
+
+    section{
+        padding: var(--space-lg);
+    }
+
+    .info h3{
+        font-size: 14px;
+    }
+
+    .board{
+        grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+        grid-template-rows: repeat(auto-fill, minmax(40px, 1fr));
+    }
+}
+
+/* 📱 Mobile */
+@media (max-width: 768px){
+
+    section{
+        padding: var(--space-md);
+        gap: var(--space-md);
+    }
+
+    /* Stack info cards */
+    section .infos{
+        flex-direction: column;
+        gap: var(--space-sm);
+    }
+
+    .info{
+        width: 100%;
+    }
+
+    .info h3{
+        font-size: 13px;
+    }
+
+    /* Smaller board */
+    .board{
+        grid-template-columns: repeat(auto-fill, minmax(30px, 1fr));
+        grid-template-rows: repeat(auto-fill, minmax(30px, 1fr));
+    }
+
+    /* Buttons */
+    .btn{
+        width: 100%;
+        font-size: 14px;
+    }
+}
+
+/* 📱 Small Mobile */
+@media (max-width: 480px){
+
+    .info h3{
+        font-size: 12px;
+    }
+
+    .board{
+        grid-template-columns: repeat(auto-fill, minmax(24px, 1fr));
+        grid-template-rows: repeat(auto-fill, minmax(24px, 1fr));
+    }
+
+    .modal .start-game, 
+    .modal .game-over{
+        width: 90%;
+        padding: var(--space-lg);
+    }
+}
+
